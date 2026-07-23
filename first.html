@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PORTFOLIO</title>
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+    <header>
+        <img src="profile.png" alt="profile pic" class="profile" height="70px" width="70px" >
+        <nav>
+ <ul>
+    <li><a href="#home"> HOME </a></li>
+    <li><a href="#about"> ABOUT </a></li>
+    <li><a href="#contact"> CONTACT </a></li>
+ </ul>  
+ </nav>
+ </header> 
+ <div class="section1">
+    <div class="part1">
+        <img src="profile.png" alt="image1" id="img1" height="250" width="250">
+    </div>
+    <div class="part2">
+        <h1>GREETINGS I'M BY NAME<b> NDI MERANDA </b></h1>
+        <p>I'm a Maths and Computer Science student fom the Faculty of science under the University of Bamenda.</p>
+        <p>I'm pursuing a bachelor degree in Maths and computer science </p>
+        <p class="highlight" style="display: none">Don't ask me why I chose this field of studies cause I love maths</p>
+        <button id="btn">Read More...</button>
+    </div>
+ </div>
+ <div class="section2">
+    <div class="part1">
+        <p>Apart from studies, I'm also a table tennis player and a club member at UBa table tennis club.</p>
+        <p>I don't just play for fun I aim to be the best player in the club and to make it a profession if possible</p>
+        <p> Table tennis is my comfort zone away from book and helps me drive anxiety</p>
+    </div>
+    <div class="part2">
+    <div class="flip-container">
+        <div class="flip-inner">
+        <img src="idol.png" alt="TT Idol" id="img2" height="250" width="250">
+    </div>
+    </div>
+    </div>
+ </div>
+ 
+</body>
+<script>
+const button=document.getElementById("btn")
+const hiddentext=document.querySelector('.highlight')
+button.addEventListener('click',function(event){
+    event.stopPropagation()
+    if(hiddentext.style.display==='none'){
+        hiddentext.style.display='block'
+        button.textContent="Read Less..."
+    }
+    else{
+        hiddentext.style.display='none'
+        button.textContent="Read More..."
+    }
+}) 
+const image= document.getElementById('img1')
+image.addEventListener('mouseenter',function(){
+    image.style.transform= "scale(1.1)"
+})
+image.addEventListener('mouseleave',function(){
+    image.style.transform= "scale(1)"
+})
+const section1= document.querySelector('.section1')
+section1.addEventListener('click',function(){
+    section1.classList.toggle('swapped')
+})
+const idolImage= ["idol.png","profile.png"]
+let currentIndex= 0
+const idolImg= document.getElementById('img2')
+idolImg.addEventListener('click',function(){
+    currentIndex= (currentIndex + 1)% idolImage.length;
+    idolImg.src= idolImage[currentIndex];
+})
+
+</script>
+</html>
